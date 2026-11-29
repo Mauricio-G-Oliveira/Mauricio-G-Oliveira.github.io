@@ -116,113 +116,78 @@ const projectsData = [
   {
     id: 'central-contabil',
     title: 'Central Contábil / NotaSync',
-    category: 'fullstack',
-    subtitle: 'SaaS para Escritórios Contábeis de SC',
+    problem: 'Baixa os XML de NFC-e dos clientes do escritório na SEF/SC e confere IBS/CBS com a calculadora pública da Receita Federal.',
+    description: 'Plataforma SaaS para escritórios contábeis. Realiza captura automatizada de NFC-e direto da SEF/SC com certificado digital A1 e motor de auditoria com conferência da Reforma Tributária.',
+    architecture: 'Front-end em React, Vite e Tailwind CSS, integrado a back-end em Java/Spring Boot com cofre criptografado de certificados digitais A1 em AES-256-GCM, migrations Flyway e PostgreSQL.',
+    impact: 'Eliminação da cobrança manual de notas fiscais no fim do mês e conferência item a item das novas regras de IBS/CBS.',
+    tags: ['React', 'Vite', 'Tailwind', 'Java/Spring Boot', 'PostgreSQL'],
+    status: 'Programa piloto',
+    statusClass: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
     company: 'MakerPixel Techsystem',
-    description: 'Plataforma SaaS para captura automática de NFC-e direto da SEF/SC com certificado digital A1 do contador, conciliação bancária multi-extratos e motor de auditoria contábil com conferência da Reforma Tributária (IBS/CBS).',
-    architecture: 'Multi-tenant por escritorio_id, cofre criptografado para certificados digitais com AES-256-GCM, migrations versionadas com Flyway, rotinas noturnas com cron autenticado e integração com a calculadora pública da Receita Federal (RTC).',
-    impact: 'Eliminação da cobrança manual de XMLs junto aos clientes do escritório, conferência item a item de alíquotas da Reforma Tributária e segurança de credenciais em repouso.',
-    tags: ['Java 21', 'Spring Boot 3', 'React', 'TypeScript', 'PostgreSQL', 'Flyway', 'AES-256-GCM', 'Supabase', 'Tailwind CSS'],
+    subtitle: 'SaaS para Escritórios Contábeis',
     githubUrl: 'https://github.com/Mauricio-G-Oliveira/makerpixel-central-contabil',
-    liveUrl: 'https://www.makerpixeltech.com.br',
-    badge: 'Programa Piloto',
-    isEnterprise: true
+    demoUrl: 'https://mauricio-g-oliveira.github.io/makerpixel-central-contabil/'
   },
   {
-    id: 'stageflow-platform',
-    title: 'StageFlow — Gestão de Palco & Shows',
-    category: 'fullstack',
-    subtitle: 'Gestão de Músicos, Repertório e Contratos',
-    company: 'MakerPixel / Projeto Próprio',
-    description: 'Plataforma completa para gestão operacional de bandas: escalas de shows, controle de cachês, geração de propostas comerciais em PDF e setlist dinâmico sincronizado em tempo real.',
-    architecture: 'Arquitetura desacoplada: Back-end RESTful com Java 21, Spring Boot 3, Spring Security com JWT stateless e PostgreSQL. Front-end PWA moderno em React 19, TypeScript e Tailwind CSS.',
-    impact: 'Atualmente em uso real pela Banda Livert para gestão de todas as apresentações; versão comercial com roadmap para 2027.',
-    tags: ['Java 21', 'Spring Boot 3', 'Spring Security', 'JWT', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
-    githubUrl: 'https://github.com/Mauricio-G-Oliveira/stageflow',
-    liveUrl: 'https://mauricio-g-oliveira.github.io/stageflow/',
-    badge: 'Em Uso (Banda)',
-    isEnterprise: false
-  },
-  {
-    id: 'fintech-core-ledger',
-    title: 'Fintech Core Ledger',
-    category: 'backend',
-    subtitle: 'Motor de Partidas Dobradas & Controle de Concorrência',
-    company: 'Projeto de Estudo Pessoal',
-    description: 'Projeto de estudo focado na implementação de um livro-razão (ledger) financeiro estrito por partidas dobradas (Double-Entry Bookkeeping), garantindo a invariante contábil de soma de débitos igual à soma de créditos.',
-    architecture: 'Modelagem orientada a domínio (DDD), isolamento de concorrência com ordenação determinística de travas pessimistas (SELECT FOR UPDATE) para eliminar deadlocks, interceptor com chave de idempotência UUIDv7 e testes com Testcontainers e ArchUnit.',
-    impact: 'Simulação interativa live no GitHub Pages com disparo de requisições concorrentes simultâneas demonstrando mitigação total de colisões e idempotência.',
-    tags: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'Flyway', 'Testcontainers', 'ArchUnit', 'React', 'Vite'],
-    githubUrl: 'https://github.com/Mauricio-G-Oliveira/fintech-core-ledger',
-    liveUrl: 'https://mauricio-g-oliveira.github.io/fintech-core-ledger/',
-    badge: 'Projeto de Estudo',
-    isEnterprise: false
-  },
-  {
-    id: 'makerpixel-site',
-    title: 'MakerPixel Techsystem — Website',
-    category: 'enterprise',
-    subtitle: 'Portal Institucional & Apresentação Comercial',
+    id: 'api-central-contabil',
+    title: 'API da Central Contábil',
+    problem: 'API Java com JWT, cofre de certificados criptografado (AES-256-GCM), migrations Flyway e processamento em segundo plano.',
+    description: 'API corporativa para autenticação, gerenciamento seguro de certificados digitais A1 de clientes contábeis, versionamento de banco relacional e processamento assíncrono em segundo plano.',
+    architecture: 'Construída com Java 21, Spring Boot 3, Spring Security com JWT, AES-256-GCM, PostgreSQL, migrations Flyway e conteinerização Docker.',
+    impact: 'Processamento assíncrono seguro e tolerante a falhas para download e conferência de grandes volumes de documentos fiscais.',
+    tags: ['Java', 'Spring Boot', 'PostgreSQL', 'Flyway', 'Docker'],
+    status: 'Em desenvolvimento',
+    statusClass: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30',
     company: 'MakerPixel Techsystem',
-    description: 'Website oficial da MakerPixel Techsystem, apresentando as soluções de software para o mercado contábil, informações institucionais, conformidade LGPD e canal direto com o desenvolvedor.',
-    architecture: 'Desenvolvimento modular em HTML5 semântico, Tailwind CSS, JavaScript modular com SITE_CONFIG centralizado e conformidade técnica e regulatória.',
-    impact: 'Canal de captação para o programa piloto do NotaSync junto a escritórios contábeis de Santa Catarina.',
-    tags: ['JavaScript', 'HTML5/CSS3', 'Tailwind CSS', 'LGPD', 'Lucide Icons'],
-    githubUrl: 'https://github.com/Mauricio-G-Oliveira/makerpixelsite',
-    liveUrl: 'https://www.makerpixeltech.com.br',
-    badge: 'Produção',
-    isEnterprise: true
+    subtitle: 'Back-End & Microsserviço Fiscal',
+    githubUrl: 'https://github.com/Mauricio-G-Oliveira/makerpixel-gestao-api',
+    demoUrl: null
   },
   {
-    id: 'banda-livert-portal',
-    title: 'Banda Livert — Website & Press Kit',
-    category: 'fullstack',
-    subtitle: 'Site Institucional & Press Kit Digital',
-    company: 'Banda Livert',
-    description: 'Website institucional com agenda de apresentações sincronizada para contratantes de eventos e casas de shows, galeria de fotos em alta resolução, bio dos integrantes e press kit completo para download.',
-    architecture: 'Desenvolvimento mobile-first de alta performance, carregamento assíncrono de mídia pesada e canal direto de contratação.',
-    impact: 'Centralização de todas as informações de contratação e portfólio da banda em circulação na região sul de Santa Catarina.',
-    tags: ['JavaScript', 'HTML5/CSS3', 'Tailwind CSS', 'Mobile First', 'UI/UX'],
-    githubUrl: 'https://github.com/Mauricio-G-Oliveira/banda-livert',
-    liveUrl: null,
-    badge: 'Produção',
-    isEnterprise: false
+    id: 'stageflow',
+    title: 'StageFlow',
+    problem: 'Gestão de bandas (agenda de shows, repertório, financeiro).',
+    description: 'Plataforma completa para gestão operacional de bandas: controle de datas de shows, escalas de músicos, controle financeiro de cachês e setlists dinâmicos sincronizados.',
+    architecture: 'Arquitetura desacoplada: interface PWA em React e Tailwind CSS conectada a back-end RESTful em Spring Boot com PostgreSQL.',
+    impact: 'Atualmente no ar e em uso real pela Banda Livert para organização de apresentações musicais em Santa Catarina.',
+    tags: ['React', 'TypeScript', 'Tailwind', 'Java/Spring Boot', 'PostgreSQL'],
+    status: 'No ar (uso na minha banda)',
+    statusClass: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+    company: 'Projeto Próprio / Banda Livert',
+    subtitle: 'Gestão de Palco & Shows',
+    githubUrl: 'https://github.com/Mauricio-G-Oliveira/stageflow',
+    demoUrl: 'https://mauricio-g-oliveira.github.io/stageflow/'
   }
 ];
 
 function setupProjects() {
   const container = document.getElementById('projects-grid');
-  const filterButtons = document.querySelectorAll('.filter-btn');
   const modal = document.getElementById('project-modal');
   const modalClose = document.getElementById('modal-close-btn');
 
   if (!container) return;
 
-  function renderProjects(filter = 'all') {
+  function renderProjects() {
     container.innerHTML = '';
-    const filtered = filter === 'all' 
-      ? projectsData 
-      : projectsData.filter(p => p.category === filter);
 
-    filtered.forEach(p => {
+    projectsData.forEach(p => {
       const card = document.createElement('div');
       card.className = 'glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-between group';
       
       const techBadges = p.tags.map(t => `<span class="badge-tech">${t}</span>`).join(' ');
 
-      const actionButton = p.githubUrl
-        ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-sky-400 hover:text-sky-300 transition-colors">
-            <i data-lucide="github" class="w-4 h-4"></i> Ver Repositório
+      const demoBtn = p.demoUrl
+        ? `<a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 transition-colors shadow-sm">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Ver demo</span>
            </a>`
-        : `<span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
-            <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-400"></i> Repositório Privado (Empresarial)
-           </span>`;
+        : '';
 
       card.innerHTML = `
         <div>
           <div class="flex items-center justify-between gap-3 mb-4">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${p.isEnterprise ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'}">
-              ${p.badge}
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full border ${p.statusClass}">
+              ${p.status}
             </span>
             <span class="text-xs text-slate-400 font-mono">${p.company}</span>
           </div>
@@ -230,10 +195,9 @@ function setupProjects() {
           <h3 class="text-xl font-bold text-white mb-2 group-hover:text-sky-400 transition-colors">
             ${p.title}
           </h3>
-          <p class="text-sm font-medium text-sky-300/80 mb-3">${p.subtitle}</p>
 
-          <p class="text-sm text-slate-300 line-clamp-3 mb-6 leading-relaxed">
-            ${p.description}
+          <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+            ${p.problem}
           </p>
 
           <div class="flex flex-wrap gap-2 mb-6">
@@ -241,11 +205,18 @@ function setupProjects() {
           </div>
         </div>
 
-        <div class="pt-4 border-t border-slate-800 flex items-center justify-between mt-auto">
-          <button class="open-modal-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 transition-all inline-flex items-center gap-1.5 border border-slate-700/60" data-id="${p.id}">
-            <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-400"></i> Arquitetura & Impacto
+        <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-3 mt-auto">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700 hover:text-white border border-slate-700/60 transition-colors">
+              <i data-lucide="github" class="w-3.5 h-3.5 text-sky-400"></i>
+              <span>Ver código</span>
+            </a>
+            ${demoBtn}
+          </div>
+          <button class="open-modal-btn text-xs font-medium text-slate-400 hover:text-sky-400 transition-colors inline-flex items-center gap-1" data-id="${p.id}">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>Detalhes</span>
           </button>
-          ${actionButton}
         </div>
       `;
 
@@ -256,7 +227,6 @@ function setupProjects() {
       window.lucide.createIcons();
     }
 
-    // Attach click handlers to architecture modal triggers
     container.querySelectorAll('.open-modal-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-id');
@@ -264,21 +234,6 @@ function setupProjects() {
       });
     });
   }
-
-  // Filter Buttons Handler
-  filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterButtons.forEach(b => {
-        b.classList.remove('bg-sky-500/20', 'text-sky-400', 'border-sky-500/40');
-        b.classList.add('bg-slate-800/60', 'text-slate-400', 'border-slate-700/40');
-      });
-      btn.classList.remove('bg-slate-800/60', 'text-slate-400', 'border-slate-700/40');
-      btn.classList.add('bg-sky-500/20', 'text-sky-400', 'border-sky-500/40');
-
-      const filter = btn.getAttribute('data-filter');
-      renderProjects(filter);
-    });
-  });
 
   // Open Modal Details
   function openProjectModal(id) {
