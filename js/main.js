@@ -121,7 +121,7 @@ const projectsData = [
     architecture: 'Front-end em React, Vite e Tailwind CSS, integrado a back-end em Java/Spring Boot com cofre criptografado de certificados digitais A1 em AES-256-GCM, migrations Flyway e PostgreSQL.',
     impact: 'Eliminação da cobrança manual de notas fiscais no fim do mês e conferência item a item das novas regras de IBS/CBS.',
     tags: ['React', 'Vite', 'Tailwind', 'Java/Spring Boot', 'PostgreSQL'],
-    status: 'Programa piloto',
+    status: 'Em desenvolvimento',
     statusClass: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
     company: 'MakerPixel Techsystem',
     subtitle: 'SaaS para Escritórios Contábeis',
